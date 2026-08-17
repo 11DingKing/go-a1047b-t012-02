@@ -71,7 +71,9 @@ func rebuildManifest(s *store.Store, voyageID domain.VoyageID) *domain.Manifest 
 		m = domain.NewManifest(voyageID)
 		s.Manifests[voyageID] = m
 	}
-	entries := make([]domain.ManifestEntry, len(s.Bookings))
+	// Pre-allocate capacity (not length) so no zero-value filler lines are
+	// created: only confirmed bookings on this voyage become entries.
+	entries := make([]domain.ManifestEntry, 0, len(s.Bookings))
 	for _, b := range s.Bookings {
 		if b.VoyageID == voyageID && b.Status == domain.BookingConfirmed {
 			entries = append(entries, domain.ManifestEntry{
