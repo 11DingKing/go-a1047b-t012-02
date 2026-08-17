@@ -71,7 +71,7 @@ func rebuildManifest(s *store.Store, voyageID domain.VoyageID) *domain.Manifest 
 		m = domain.NewManifest(voyageID)
 		s.Manifests[voyageID] = m
 	}
-	entries := make([]domain.ManifestEntry, len(s.Bookings))
+	entries := make([]domain.ManifestEntry, 0)
 	for _, b := range s.Bookings {
 		if b.VoyageID == voyageID && b.Status == domain.BookingConfirmed {
 			entries = append(entries, domain.ManifestEntry{
